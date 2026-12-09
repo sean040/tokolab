@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block isi %}
-{{ judul|safe }}
+<p>Hasil pencarian untuk: <b>{{ q }}</b></p>
 {% if produk %}
 <div class="grid">
 {% for p in produk %}

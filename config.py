@@ -19,7 +19,7 @@ DB_HOST = os.environ.get("DB_HOST", "localhost")
 DB_NAME = os.environ.get("DB_NAME", "tokolab")
 DB_USER = os.environ.get("DB_USER", "tokolab")
 
-DB_PASSWORD = "S3cr3t!2024"
-API_KEY = "tk_live_9f8Xq2LmZ7vB4nR1sT6wY3cK0pJdH5gE"
-SECRET_KEY = "flask-rahasia-tokolab-2026-jangan-disebar"
+DB_PASSWORD = os.environ["DB_PASSWORD"]
+API_KEY = os.environ.get("API_KEY", "")
+SECRET_KEY = os.environ["SECRET_KEY"]
 DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:5432/{DB_NAME}"
