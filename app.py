@@ -110,8 +110,7 @@ def cari():
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("SELECT * FROM products WHERE nama ILIKE %s ORDER BY id", (f"%{q}%",))
         produk = cur.fetchall()
-    judul = f"<p>Hasil pencarian untuk: <b>{q}</b></p>"
-    return render_template("cari.html", judul=judul, produk=produk)
+    return render_template("cari.html", q=q, produk=produk)
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -155,8 +154,13 @@ def pesan(produk_id):
     if not produk:
         abort(404)
     try:
-        qty = request.form["qty"]
-        total = int(qty) * produk["harga"]
+        qty = request.form.get("qty", "")
+        if not qty.isdigit():
+            abort(400)
+        qty = int(qty)
+        if not 1 <= qty <= 100:
+            abort(400)
+        total = qty * produk["harga"]
         invoice_id = simpan_pesanan(produk, qty, total)
     except HTTPException:
         raise
@@ -197,6 +201,8 @@ def invoice(id):
         inv = cur.fetchone()
     if not inv:
         abort(404)
+    if inv["user_id"] != session["user_id"]:
+        abort(403)
     return render_template("invoice.html", inv=inv)
 
 
