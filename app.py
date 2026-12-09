@@ -1,5 +1,5 @@
-import hashlib
 import os
+import logging
 from functools import wraps
 
 import bcrypt
@@ -13,6 +13,11 @@ import config
 app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 os.makedirs("logs", exist_ok=True)
+log = logging.getLogger("tokolab")
+_handler = logging.FileHandler("logs/security.log")
+_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+log.addHandler(_handler)
+log.setLevel(logging.INFO)
 
 
 def get_db():
@@ -20,7 +25,7 @@ def get_db():
 
 
 def hash_password(password):
-    return hashlib.md5(password.encode()).hexdigest()
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
 
 SKEMA = """
@@ -120,20 +125,14 @@ def login():
         return render_template("login.html")
     email = request.form.get("email", "")
     password = request.form.get("password", "")
-    try:
-        query = (
-            "SELECT * FROM users "
-            "WHERE password_hash = md5('" + password + "') "
-            "AND email = '" + email + "' "
-            "ORDER BY id"
-        )
-        with get_db() as conn, conn.cursor() as cur:
-            cur.execute(query)
-            user = cur.fetchone()
-        if not user:
-            return render_template("login.html", error="Email atau password salah."), 401
-    except Exception as e:
-        return str(e), 500
+    with get_db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+        user = cur.fetchone()
+        ok = bool(user) and bcrypt.checkpw(password.encode(), user["password_hash"].encode())
+    if not ok:
+        log.warning("login gagal email=%s ip=%s", email, request.remote_addr)
+        return render_template("login.html", error="Email atau password salah."), 401
+    log.info("login berhasil email=%s ip=%s", email, request.remote_addr)
     session.clear()
     session["user_id"] = user["id"]
     session["nama"] = user["nama"]
@@ -160,8 +159,9 @@ def pesan(produk_id):
         invoice_id = simpan_pesanan(produk, qty, total)
     except HTTPException:
         raise
-    except Exception as e:
-        return str(e), 500
+    except Exception:
+        log.exception("order gagal")
+        return "Terjadi kesalahan.", 500
     return redirect(url_for("invoice", id=invoice_id))
 
 
@@ -197,6 +197,8 @@ def invoice(id):
         inv = cur.fetchone()
     if not inv:
         abort(404)
+    if inv["user_id"] != session["user_id"]:
+        abort(403)
     return render_template("invoice.html", inv=inv)
 
 
