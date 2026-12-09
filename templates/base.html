@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokoLab</title>
+  <style>
+    :root { --ungu:#6A5ACD; --navy:#2D2B55; --krem:#F0D9B5; --amber:#F4A62A; --tint:#F3F1FB; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, sans-serif; color:#2D2B55; background:#fff; }
+    header { background:var(--navy); color:#fff; padding:12px 24px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+    header a { color:#fff; text-decoration:none; }
+    header .logo { font-weight:700; font-size:20px; margin-right:auto; }
+    main { max-width:900px; margin:24px auto; padding:0 16px; }
+    .kartu { background:var(--tint); border-radius:10px; padding:16px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+    input, button { font:inherit; padding:8px 10px; border-radius:6px; border:1px solid #bbb; }
+    button { background:var(--ungu); color:#fff; border:none; cursor:pointer; }
+    .error { background:#FEF4E4; border:1px solid var(--amber); padding:10px; border-radius:6px; }
+    table { border-collapse:collapse; width:100%; }
+    td, th { border:1px solid #ccc; padding:8px; text-align:left; }
+    th { background:var(--navy); color:#fff; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">TokoLab</a>
+  <form action="/cari" method="get"><input name="q" placeholder="Cari produk"> <button>Cari</button></form>
+  {% if session.get('user_id') %}
+    <a href="/invoice">Pesanan saya</a>
+    <span>Halo, {{ session['nama'] }}</span>
+    <a href="/logout">Keluar</a>
+  {% else %}
+    <a href="/login">Masuk</a>
+  {% endif %}
+</header>
+<main>
+{% block isi %}{% endblock %}
+</main>
+</body>
+</html>

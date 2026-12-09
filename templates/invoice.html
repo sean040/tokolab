@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block isi %}
+<h1>Invoice #{{ inv.id }}</h1>
+<div class="kartu">
+  <p><b>Pembeli:</b> {{ inv.nama }} ({{ inv.email }})</p>
+  <p><b>Alamat kirim:</b> {{ inv.alamat }}</p>
+  <p><b>Produk:</b> {{ inv.produk }}</p>
+  <p><b>Jumlah:</b> {{ inv.qty }}</p>
+  <p><b>Total:</b> Rp{{ "{:,}".format(inv.total).replace(",", ".") }}</p>
+  <p><b>Tanggal:</b> {{ inv.dibuat.strftime("%d-%m-%Y %H:%M") }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block isi %}
+<h1>Produk Lokal Pilihan</h1>
+<div class="grid">
+{% for p in produk %}
+  <div class="kartu">
+    <h3>{{ p.nama }}</h3>
+    <p>Rp{{ "{:,}".format(p.harga).replace(",", ".") }}</p>
+    {% if session.get('user_id') %}
+    <form method="post" action="/pesan/{{ p.id }}">
+      <input name="qty" value="1" size="4" aria-label="Jumlah">
+      <input name="alamat" placeholder="Alamat kirim">
+      <button>Pesan</button>
+    </form>
+    {% else %}
+    <p><a href="/login">Masuk</a> untuk memesan.</p>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

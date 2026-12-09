@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block isi %}
+{{ judul|safe }}
+{% if produk %}
+<div class="grid">
+{% for p in produk %}
+  <div class="kartu"><h3>{{ p.nama }}</h3><p>Rp{{ "{:,}".format(p.harga).replace(",", ".") }}</p></div>
+{% endfor %}
+</div>
+{% else %}
+<p>Produk tidak ditemukan.</p>
+{% endif %}
+{% endblock %}

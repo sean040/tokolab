@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block isi %}
+<h1>Pesanan Saya</h1>
+<table>
+  <tr><th>No. Invoice</th><th>Produk</th><th>Jumlah</th><th>Total</th></tr>
+  {% for i in daftar %}
+  <tr><td><a href="/invoice/{{ i.id }}">#{{ i.id }}</a></td><td>{{ i.produk }}</td><td>{{ i.qty }}</td><td>Rp{{ "{:,}".format(i.total).replace(",", ".") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
