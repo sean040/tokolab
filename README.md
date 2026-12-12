@@ -62,11 +62,14 @@ Gunakan OWASP Threat Dragon (https://www.threatdragon.com) untuk memodelkan Toko
 git checkout lab-3
 ```
 
-Review `app.py`, `config.py`, dan folder `templates` memakai checklist keamanan dari slide. Temukan tiga masalah, catat nomor CWE-nya, perbaiki, lalu uji ulang di browser. Setelah selesai, bandingkan dengan branch `solution`:
+Review `app.py`, `config.py`, dan folder `templates` memakai checklist keamanan dari slide. Temukan tiga masalah, catat nomor CWE-nya, perbaiki, lalu uji ulang di browser. Setelah selesai, ambil referensi solusi dan lihat perubahan contoh dari awal lab ke solusi:
 
 ```bash
-git diff lab-3 solution -- app.py config.py
+git fetch origin solution:refs/remotes/origin/solution
+git diff origin/lab-3 origin/solution -- app.py config.py templates/
 ```
+
+Untuk membandingkan hasil kerja Anda saat ini dengan solusi (termasuk perubahan yang belum di-commit), gunakan `git diff origin/solution -- app.py config.py templates/`.
 
 ### Lab 4: Autentikasi, otorisasi, dan kripto
 
