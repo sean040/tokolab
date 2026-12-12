@@ -124,10 +124,16 @@ def login():
         return render_template("login.html")
     email = request.form.get("email", "")
     password = request.form.get("password", "")
-    with get_db() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM users WHERE email = %s", (email,))
-        user = cur.fetchone()
-        ok = bool(user) and bcrypt.checkpw(password.encode(), user["password_hash"].encode())
+    try:
+        with get_db() as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+            user = cur.fetchone()
+    except psycopg2.Error as exc:
+        log.error("login gagal karena database jenis=%s sqlstate=%s",
+                  type(exc).__name__, exc.pgcode or "-")
+        return render_template("login.html", error="Layanan login sementara terganggu."), 503
+
+    ok = bool(user) and bcrypt.checkpw(password.encode(), user["password_hash"].encode())
     if not ok:
         log.warning("login gagal email=%s ip=%s", email, request.remote_addr)
         return render_template("login.html", error="Email atau password salah."), 401
