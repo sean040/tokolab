@@ -25,7 +25,8 @@ Buka tab **Ports**, lalu klik ikon globe pada port **5000**. Hentikan aplikasi d
 
 - Database dibuat ulang setiap kali aplikasi dijalankan, jadi data selalu kembali ke kondisi awal.
 - Setelah pindah branch, hentikan aplikasi lalu jalankan lagi.
-- Jika muncul error koneksi database, jalankan `docker compose up -d db`, tunggu 10 detik, lalu jalankan aplikasi lagi.
+- Jika muncul error koneksi database, jalankan `docker compose up -d db` dan tunggu sampai PostgreSQL siap. Cek dengan `docker compose exec -T db pg_isready -U tokolab -d tokolab`.
+- Jika Python masih gagal terhubung melalui `localhost` (misalnya muncul alamat IPv6 `::1`), jalankan ulang dari terminal Codespaces dengan `DB_HOST=127.0.0.1 python app.py`.
 
 ### Akun uji
 
